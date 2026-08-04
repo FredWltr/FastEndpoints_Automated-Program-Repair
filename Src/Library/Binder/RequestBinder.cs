@@ -90,14 +90,6 @@ public class RequestBinder<TRequest> : IRequestBinder<TRequest> where TRequest :
             {
                 switch (attribs[i])
                 {
-                    case FromFormAttribute:
-                        if (_fromFormProp is not null)
-                            throw new InvalidOperationException($"Only one [FromForm] attribute is allowed on [{_tRequest.FullName}].");
-
-                        addPrimary = SetFromFormPropCache(prop, propSetter);
-
-                        break;
-
                     case FromBodyAttribute:
                         if (_fromBodyProp is not null)
                             throw new InvalidOperationException($"Only one [FromBody] attribute is allowed on [{_tRequest.FullName}].");
