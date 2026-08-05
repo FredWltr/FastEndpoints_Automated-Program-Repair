@@ -858,7 +858,7 @@ public sealed class EndpointDefinition(Type endpointType, Type requestDtoType, T
                         .FirstOrDefault();
 
             if (attr is null)
-                break;
+                continue;
 
             hdrProps.Add(
                 new(
