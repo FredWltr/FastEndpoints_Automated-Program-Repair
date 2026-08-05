@@ -832,9 +832,19 @@ public sealed class EndpointDefinition(Type endpointType, Type requestDtoType, T
 
     ServiceBoundEpProp[] GetServiceBoundEpProps()
     {
+        Config.BndOpts.ReflectionCache.TryGetValue(EndpointType, out var tDef);
+
         return EndpointType.BindableProps()
-                           .Select(p => new ServiceBoundEpProp(p, p.GetCustomAttribute<KeyedServiceAttribute>()?.Key))
-                           .ToArray();
+                        .Select(
+                            p =>
+                            {
+                                var serviceKey = tDef?.Properties.TryGetValue(p, out var pDef) == true
+                                                        ? pDef.ServiceKey
+                                                        : null;
+
+                                return new ServiceBoundEpProp(p, serviceKey ?? p.GetCustomAttribute<KeyedServiceAttribute>()?.Key);
+                            })
+                        .ToArray();
     }
 
     ToHeaderProp[] GetToHeaderProps()
