@@ -303,6 +303,9 @@ public class RequestBinder<TRequest> : IRequestBinder<TRequest> where TRequest :
 
     static void BindFormValues(TRequest req, BinderContext ctx)
     {
+        if (!ctx.HttpContext.Request.HasFormContentType)
+            return;
+
         if (Cfg.BndOpts.FormExceptionTransformer is null)
         {
             IFormCollection form;
