@@ -846,7 +846,7 @@ public sealed class EndpointDefinition(Type endpointType, Type requestDtoType, T
             .GetTypeInfo(ResDtoType, SerOpts.Options);
 
         if (typeInfo is null)
-            return [];
+            throw new InvalidOperationException($"Type info is required.");
 
         var hdrProps = new List<ToHeaderProp>();
 
@@ -858,7 +858,7 @@ public sealed class EndpointDefinition(Type endpointType, Type requestDtoType, T
                         .FirstOrDefault();
 
             if (attr is null)
-                continue;
+                break;
 
             hdrProps.Add(
                 new(
