@@ -200,20 +200,9 @@ public sealed class EndpointDefinition(Type endpointType, Type requestDtoType, T
               hb.Add(
                   eb =>
                   {
-                      for (var i = eb.Metadata.Count - 1; i >= 0; i--)
+                      for (var i = 0; i < eb.Metadata.Count; i++)
                       {
-                          if (eb.Metadata[i] is IAcceptsMetadata)
-                              eb.Metadata.RemoveAt(i);
-                      }
-                  });
-
-              //NOTE: produces metadata needs to use .Finally()
-              hb.Finally(
-                  eb =>
-                  {
-                      for (var i = eb.Metadata.Count - 1; i >= 0; i--)
-                      {
-                          if (eb.Metadata[i] is DefaultProducesResponseMetadata)
+                          if (eb.Metadata[i] is not DefaultProducesResponseMetadata)
                               eb.Metadata.RemoveAt(i);
                       }
                   });
