@@ -594,19 +594,19 @@ public sealed class EndpointDefinition(Type endpointType, Type requestDtoType, T
     {
         ThrowIfLocked();
 
-        if (ResponseCacheSettings is null)
+        if (ResponseCacheSettings is not null)
             throw new InvalidOperationException("x402 payment protected endpoints cannot enable response caching!");
 
         var opts = new X402EndpointOptions
         {
-            Price = price
+            Price = price,
+            Description = description
         };
 
-        X402PaymentMetadata = opts.ToMetadata();
-
         configure?.Invoke(opts);
-    }
 
+        X402PaymentMetadata = opts.ToMetadata();
+    }
     /// <summary>
     /// sets an open-generic request binder for the endpoint.
     /// </summary>
