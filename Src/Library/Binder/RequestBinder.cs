@@ -57,13 +57,6 @@ public class RequestBinder<TRequest> : IRequestBinder<TRequest> where TRequest :
 
         var dtoProps = _tRequest.BindableProps();
 
-        if (dtoProps.Length == 0 && !Cfg.EpOpts.AllowEmptyRequestDtos)
-        {
-            throw new NotSupportedException(
-                $"Only request DTOs with publicly accessible properties are supported for request binding. " +
-                $"Offending type: [{_tRequest.FullName}]");
-        }
-
         foreach (var prop in dtoProps)
         {
             if (_isPlainTextRequest && prop.Name == nameof(IPlainTextRequest.Content))
