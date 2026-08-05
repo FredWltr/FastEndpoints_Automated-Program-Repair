@@ -311,7 +311,7 @@ public class RequestBinder<TRequest> : IRequestBinder<TRequest> where TRequest :
             {
                 form = ctx.HttpContext.Request.Form; // reading 'Form' triggers parsing
             }
-            catch (Exception e) when (e is IOException or InvalidDataException)
+            catch (Exception e) when (e is IOException or InvalidDataException or InvalidOperationException)
             {
                 ctx.ValidationFailures.Add(new(Cfg.ErrOpts.GeneralErrorsField, "The request body contains malformed form data!"));
 
