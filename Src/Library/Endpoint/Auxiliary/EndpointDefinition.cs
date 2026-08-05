@@ -195,18 +195,19 @@ public sealed class EndpointDefinition(Type endpointType, Type requestDtoType, T
 
     static readonly Action<RouteHandlerBuilder> _clearDefaultAcceptsAndProducesMetadata
         = hb =>
-          {
-              //NOTE: accepts metadata needs to use .Add()
-              hb.Add(
-                  eb =>
-                  {
-                      for (var i = 0; i < eb.Metadata.Count; i++)
-                      {
-                          if (eb.Metadata[i] is not DefaultProducesResponseMetadata)
-                              eb.Metadata.RemoveAt(i);
-                      }
-                  });
-          };
+        {
+            //NOTE: accepts metadata needs to use .Add()
+            hb.Add(
+                eb =>
+                {
+                    for (var i = eb.Metadata.Count - 1; i >= 0; i--)
+                    {
+                        if (eb.Metadata[i] is IAcceptsMetadata or IProducesResponseTypeMetadata &&
+                            eb.Metadata[i] is not DefaultProducesResponseMetadata)
+                            eb.Metadata.RemoveAt(i);
+                    }
+                });
+        };
 
     /// <summary>
     /// describe openapi metadata for this endpoint. optionally specify whether you want to clear the default Accepts/Produces metadata.
