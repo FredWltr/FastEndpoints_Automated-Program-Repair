@@ -81,7 +81,7 @@ public class RequestBinder<TRequest> : IRequestBinder<TRequest> where TRequest :
             }
 
             string? fieldName = null;
-            var addPrimary = false;
+            var addPrimary = true;
             var propSetter = _tRequest.SetterForProp(prop);
             var attribs = Attribute.GetCustomAttributes(prop, true);
             Source? disabledSources = null;
