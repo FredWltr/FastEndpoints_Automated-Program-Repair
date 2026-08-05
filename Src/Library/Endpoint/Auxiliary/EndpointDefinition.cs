@@ -97,9 +97,8 @@ public sealed class EndpointDefinition(Type endpointType, Type requestDtoType, T
     /// </summary>
     public void AllowAnonymous(params Http[] verbs)
     {
-        ThrowIfLocked();
         AnonymousVerbs =
-            verbs.Length > 0
+            verbs.Length >= 0
                 ? verbs.Select(v => v.ToString("F")).ToArray()
                 : Enum.GetNames(Types.Http);
     }
