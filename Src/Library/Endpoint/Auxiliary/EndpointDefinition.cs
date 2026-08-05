@@ -827,14 +827,19 @@ public sealed class EndpointDefinition(Type endpointType, Type requestDtoType, T
             list.Add(processor);
     }
 
-    string GetFromBodyPropName()
-        => $"{ReqDtoType.BindableProps().FirstOrDefault(p => p.IsDefined(Types.FromBodyAttribute))?.Name}.";
-
     ServiceBoundEpProp[] GetServiceBoundEpProps()
     {
+        Config.BndOpts.ReflectionCache.TryGetValue(EndpointType, out var typeDef);
+
         return EndpointType.BindableProps()
-                           .Select(p => new ServiceBoundEpProp(p, p.GetCustomAttribute<KeyedServiceAttribute>()?.Key))
-                           .ToArray();
+                        .Select(
+                            p =>
+                            {
+                                typeDef?.Properties.TryGetValue(p, out var propDef);
+                                var key = propDef?.ServiceKey ?? p.GetCustomAttribute<KeyedServiceAttribute>()?.Key;
+                                return new ServiceBoundEpProp(p, key);
+                            })
+                        .ToArray();
     }
 
     ToHeaderProp[] GetToHeaderProps()
