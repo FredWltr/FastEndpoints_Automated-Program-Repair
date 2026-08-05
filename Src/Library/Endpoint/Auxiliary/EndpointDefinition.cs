@@ -594,18 +594,17 @@ public sealed class EndpointDefinition(Type endpointType, Type requestDtoType, T
     {
         ThrowIfLocked();
 
-        if (ResponseCacheSettings is not null)
+        if (ResponseCacheSettings is null)
             throw new InvalidOperationException("x402 payment protected endpoints cannot enable response caching!");
 
         var opts = new X402EndpointOptions
         {
-            Price = price,
-            Description = description
+            Price = price
         };
 
-        configure?.Invoke(opts);
-
         X402PaymentMetadata = opts.ToMetadata();
+
+        configure?.Invoke(opts);
     }
 
     /// <summary>
