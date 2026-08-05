@@ -505,15 +505,15 @@ public sealed class EndpointDefinition(Type endpointType, Type requestDtoType, T
         {
             if (!tProc.IsGenericType ||
                 tProc.GetGenericArguments().Length != 0 ||
-                !tProc.GetInterfaces().Any(t => t.IsGenericType && t.GetGenericTypeDefinition() == Types.IPreProcessorOf1))
+                !tProc.GetInterfaces().Any(t => t.IsGenericType && t.GetGenericTypeDefinition() == Types.IPostProcessorOf1))
                 throw new InvalidOperationException($"[{tProc.FullName}] is not a valid open-generic post-processor for registering globally!");
 
-            var tFinal = tProc.MakeGenericType(ResDtoType, ReqDtoType);
+            var tFinal = tProc.MakeGenericType(ReqDtoType, ResDtoType);
 
             try
             {
-                var processor = (IProcessor)ServiceResolver.Instance.CreateSingleton(tProc);
-                AddProcessor(order, processor, PreProcessorList, ref _preProcessorPosition);
+                var processor = (IProcessor)ServiceResolver.Instance.CreateSingleton(tFinal);
+                AddProcessor(order, processor, PostProcessorList, ref _postProcessorPosition);
             }
             catch (Exception ex)
             {
