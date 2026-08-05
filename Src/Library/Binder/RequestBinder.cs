@@ -414,10 +414,12 @@ public class RequestBinder<TRequest> : IRequestBinder<TRequest> where TRequest :
 
     static void BindQueryParams(TRequest req, BinderContext ctx)
     {
+        if (_fromQueryParams is not null)
+            QueryParamBinder.Bind(_fromQueryParams, req, ctx.HttpContext.Request.Query, ctx.ValidationFailures);
+
         if (_fromQueryProp is not null)
             ComplexSourceBinder.Bind(_fromQueryProp, req, ctx.HttpContext.Request.Query, ctx.ValidationFailures);
     }
-
     static void Bind(TRequest req, KeyValuePair<string, StringValues> kvp, List<ValidationFailure> failures, Source source)
     {
         if (_primaryProps.TryGetValue(kvp.Key, out var prop) && (prop.DisabledSources & source) != source)
