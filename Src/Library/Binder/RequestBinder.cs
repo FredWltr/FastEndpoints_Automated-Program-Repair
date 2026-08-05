@@ -44,7 +44,7 @@ public class RequestBinder<TRequest> : IRequestBinder<TRequest> where TRequest :
         // if the request dto type is an IEnumerable such as List<T>, or any class that implements IEnumerable,
         // it will be deserialized by STJ. so skip setup for this dto type.
         // otherwise, a request dto such as MyRequest<T> - which is not IEnumerable can have a value parser, so allow to proceed.
-        if (_skipModelBinding || _tRequest.GetInterfaces().Contains(Types.IEnumerable))
+        if (_skipModelBinding || (_tRequest.IsAssignableTo(Types.IEnumerable) && !_tRequest.IsArray))
         {
             _primaryProps = FrozenDictionary<string, PrimaryPropCacheEntry>.Empty;
             _formFileCollectionProps = FrozenDictionary<string, PropCache>.Empty;
