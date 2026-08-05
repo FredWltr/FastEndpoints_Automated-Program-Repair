@@ -416,6 +416,8 @@ public class RequestBinder<TRequest> : IRequestBinder<TRequest> where TRequest :
     {
         if (_fromQueryProp is not null)
             ComplexSourceBinder.Bind(_fromQueryProp, req, ctx.HttpContext.Request.Query, ctx.ValidationFailures);
+        else
+            ComplexSourceBinder.Bind(req, ctx.HttpContext.Request.Query, ctx.ValidationFailures);
     }
 
     static void Bind(TRequest req, KeyValuePair<string, StringValues> kvp, List<ValidationFailure> failures, Source source)
